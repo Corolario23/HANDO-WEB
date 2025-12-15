@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hando - Traspasos de pacientes más seguros e inteligentes para equipos hospitalarios. Plataforma digital de traspaso para médicos y cirujanos.">
+    <meta name="keywords" content="traspaso de pacientes, software hospitalario, traspaso médico, traspaso quirúrgico, seguridad del paciente">
+    <meta property="og:title" content="Hando - Plataforma Digital de Traspaso de Pacientes">
+    <meta property="og:description" content="Traspasos de pacientes más seguros e inteligentes para equipos hospitalarios">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Hando - Plataforma Digital de Traspaso de Pacientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hando-teal': '#2D9B94',
+                        'hando-teal-dark': '#257A74',
+                        'hando-teal-light': '#E8F4F3',
+                        'hando-gray': '#6B7280',
+                        'hando-dark': '#1F2937',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #E8F4F3 0%, #ffffff 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(45, 155, 148, 0.1);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2D9B94;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hero-image {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .timeline-step {
+            position: relative;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: calc(50% + 40px);
+            width: calc(100% + 2rem);
+            height: 2px;
+            background: linear-gradient(90deg, #2D9B94 0%, transparent 100%);
+            z-index: 0;
+        }
+        .timeline-step:last-child::before {
+            display: none;
+        }
+        .timeline-node {
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .timeline-step::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-hando-dark">
+    
+    <!-- Barra de Navegación -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-hando-teal rounded-full flex items-center justify-center">
+                        <img src="assets/logo-hando.svg" alt="Logo Hando" class="w-6 h-6">
+                    </div>
+                    <span class="text-2xl font-bold text-hando-teal">HANDO</span>
+                </div>
+                
+                <!-- Navegación Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#producto" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Producto</a>
+                    <a href="index.html#funcionalidades" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Funcionalidades</a>
+                    <a href="index.html#como-funciona" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Cómo funciona</a>
+                    <a href="index.html#para-hospitales" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Para hospitales</a>
+                    <a href="index.html#nosotros" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Nosotros</a>
+                    <a href="index.html#contacto" class="nav-link text-hando-gray hover:text-hando-teal font-medium">Contacto</a>
+                </div>
+                
+                <!-- Botón CTA -->
+                <div class="hidden md:block">
+                    <a href="index.html#contacto" class="bg-hando-teal hover:bg-hando-teal-dark text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-300">
+                        Solicitar una demo
+                    </a>
+                </div>
+                
+                <!-- Botón menú móvil -->
+                <button id="mobile-menu-button" class="md:hidden text-hando-gray hover:text-hando-teal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html#producto" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Producto</a>
+                <a href="index.html#funcionalidades" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Funcionalidades</a>
+                <a href="index.html#como-funciona" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Cómo funciona</a>
+                <a href="index.html#para-hospitales" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Para hospitales</a>
+                <a href="index.html#nosotros" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Nosotros</a>
+                <a href="index.html#contacto" class="block text-hando-gray hover:text-hando-teal font-medium py-2">Contacto</a>
+                <a href="index.html#contacto" class="block bg-hando-teal text-white px-6 py-3 rounded-lg font-semibold text-center">
+                    Solicitar una demo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="hero" class="pt-32 pb-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-5xl md:text-6xl font-bold text-hando-dark leading-tight">
+                        Traspasos de pacientes más seguros e inteligentes para equipos hospitalarios
+                    </h1>
+                    <p class="text-xl text-hando-gray leading-relaxed">
+                        Hando es una plataforma digital segura que ayuda a médicos y cirujanos a traspasar pacientes de forma estructurada, segura y eficiente, reduciendo la pérdida de información entre turnos y mejorando la continuidad de la atención.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="index.html#contacto" class="bg-hando-teal hover:bg-hando-teal-dark text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 text-center">
+                            Solicitar una demo
+                        </a>
+                        <a href="index.html#como-funciona" class="border-2 border-hando-teal text-hando-teal hover:bg-hando-teal hover:text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 text-center">
+                            Ver cómo funciona
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/images/mockup-dashboard.jpg" alt="Panel de Hando" class="rounded-2xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Problema -->
+    <section id="problema" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center space-y-12">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">El problema del traspaso</h2>
+                    <p class="text-xl text-hando-gray">
+                        Cada día, los hospitales y clínicas enfrentan desafíos críticos durante los traspasos de pacientes entre turnos
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-red-50 p-8 rounded-xl">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Información fragmentada</h3>
+                        <p class="text-hando-gray">
+                            Datos críticos de pacientes dispersos en notas de papel, aplicaciones de mensajería y traspasos verbales conducen a transferencias de información incompletas
+                        </p>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-8 rounded-xl">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-virus text-orange-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Riesgo de errores</h3>
+                        <p class="text-hando-gray">
+                            Información faltante o malinterpretada durante los traspasos puede comprometer la seguridad del paciente y conducir a eventos adversos
+                        </p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-8 rounded-xl">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-clipboard-question text-yellow-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Falta de estandarización</h3>
+                        <p class="text-hando-gray">
+                            Sin protocolos consistentes ni trazabilidad, es difícil garantizar calidad, auditar traspasos o identificar áreas de mejora
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Solución / Visión General del Producto -->
+    <section id="producto" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">¿Qué es Hando?</h2>
+                <p class="text-xl text-hando-gray max-w-3xl mx-auto leading-relaxed">
+                    Hando es una plataforma web segura diseñada para centralizar los traspasos de turno y la información de pacientes. 
+                    Proporciona a los equipos hospitalarios una solución digital estructurada que garantiza que cada detalle crítico se capture, 
+                    sea accesible y procesable, mejorando la seguridad del paciente y la continuidad de la atención.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-14 h-14 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-shield-halved text-hando-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Traspasos más seguros</h3>
+                    <p class="text-hando-gray">
+                        Reduce la pérdida de información y previene errores con datos completos y estructurados del paciente en cada cambio de turno
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-14 h-14 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-list-check text-hando-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Formularios estructurados</h3>
+                    <p class="text-hando-gray">
+                        Plantillas estandarizadas garantizan que toda la información esencial se capture de manera consistente en todo tu equipo
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-14 h-14 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-mobile-screen text-hando-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Acceso desde cualquier lugar</h3>
+                    <p class="text-hando-gray">
+                        Plataforma basada en la nube accesible desde cualquier dispositivo: escritorio, tablet o smartphone, cuando lo necesites
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-14 h-14 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-chart-line text-hando-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Mejor seguimiento</h3>
+                    <p class="text-hando-gray">
+                        Rastrea el progreso del paciente a través de turnos y revisa fácilmente datos históricos de traspasos para mejora de calidad
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="assets/images/mockup-register.jpg" alt="Funcionalidades de Registro de Hando" class="rounded-2xl shadow-2xl w-full">
+                </div>
+                <div>
+                    <img src="assets/images/mockup-login.jpg" alt="Acceso Seguro de Hando" class="rounded-2xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Funcionalidades Clave -->
+    <section id="funcionalidades" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">Funcionalidades</h2>
+                <p class="text-xl text-hando-gray max-w-3xl mx-auto">
+                    Todo lo que tu equipo necesita para traspasos de pacientes seguros y eficientes
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-file-medical text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Formularios de traspaso estructurados</h3>
+                    <p class="text-hando-gray">
+                        Plantillas preconstruidas para cirugías, procedimientos e ingresos de pacientes garantizan una captura completa de información cada vez
+                    </p>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-book-medical text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Libro digital de traspaso de pacientes</h3>
+                    <p class="text-hando-gray">
+                        Registro centralizado de todos los traspasos de pacientes con historial completo, actualizaciones y seguimiento de estado en un solo lugar
+                    </p>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-calendar-days text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Vista general de turnos y guardias</h3>
+                    <p class="text-hando-gray">
+                        Calendario visual que muestra quién está de servicio, horarios de turnos y gestión de rotación de guardias para mejor coordinación
+                    </p>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-magnifying-glass text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Búsqueda y filtros</h3>
+                    <p class="text-hando-gray">
+                        Encuentra rápidamente cualquier paciente, procedimiento o traspaso por fecha, servicio, cirujano o criterios personalizados, sin necesidad de buscar en notas
+                    </p>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-chart-column text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Exportación de datos para estadísticas personales e institucionales</h3>
+                    <p class="text-hando-gray">
+                        Exporta datos de traspasos para proyectos de calidad, auditorías e investigación, apoyando iniciativas de mejora continua
+                    </p>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 p-8 rounded-xl hover:border-hando-teal transition-all duration-300">
+                    <div class="w-12 h-12 bg-hando-teal-light rounded-lg flex items-center justify-center mb-5">
+                        <i class="fas fa-lock text-hando-teal text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hando-dark mb-3">Seguridad y cumplimiento normativo</h3>
+                    <p class="text-hando-gray">
+                        Acceso por roles y mínimo privilegio para proteger ficha clínica y datos sensibles, en concordancia con Ley 20.584 (D.S. 41) y Ley 19.628. Trazabilidad de accesos para auditoría.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Cómo Funciona -->
+    <section id="como-funciona" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">Cómo se integra Hando en tu turno</h2>
+                <p class="text-xl text-hando-gray max-w-3xl mx-auto">
+                    Flujo de trabajo simple que se integra perfectamente con la rutina diaria de tu equipo
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <div class="timeline-step text-center">
+                    <div class="timeline-node w-20 h-20 bg-hando-teal text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg">
+                        1
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Registra tu equipo</h3>
+                        <p class="text-hando-gray mb-4">
+                            Configura tus servicios hospitalarios, miembros del equipo y horarios de turnos
+                        </p>
+                        <div class="w-full h-32 bg-hando-teal-light rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users-gear text-hando-teal text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-step text-center">
+                    <div class="timeline-node w-20 h-20 bg-hando-teal text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg">
+                        2
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Registra traspasos</h3>
+                        <p class="text-hando-gray mb-4">
+                            Usa formularios estructurados para documentar cirugías, ingresos y cambios de estado del paciente
+                        </p>
+                        <div class="w-full h-32 bg-hando-teal-light rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clipboard-list text-hando-teal text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-step text-center">
+                    <div class="timeline-node w-20 h-20 bg-hando-teal text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg">
+                        3
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Revisa y actualiza</h3>
+                        <p class="text-hando-gray mb-4">
+                            Accede a información del paciente en tiempo real durante las rondas y actualiza el estado según sea necesario
+                        </p>
+                        <div class="w-full h-32 bg-hando-teal-light rounded-lg flex items-center justify-center">
+                            <i class="fas fa-pen-to-square text-hando-teal text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-step text-center">
+                    <div class="timeline-node w-20 h-20 bg-hando-teal text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-lg">
+                        4
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-hando-dark mb-3">Analiza y mejora</h3>
+                        <p class="text-hando-gray mb-4">
+                            Exporta datos para métricas de calidad, identifica tendencias y mejora continuamente los protocolos de atención
+                        </p>
+                        <div class="w-full h-32 bg-hando-teal-light rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-simple text-hando-teal text-4xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Para Hospitales -->
+    <section id="para-hospitales" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">¿Para quién es Hando?</h2>
+                <p class="text-xl text-hando-gray max-w-3xl mx-auto">
+                    Diseñado para cualquier institución que necesite traspasos coordinados, trazables y centrados en la seguridad del paciente
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-gradient-to-br from-hando-teal-light to-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-hando-teal rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-hospital text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-hando-dark mb-4">Hospitales públicos</h3>
+                    <p class="text-hando-gray mb-5">
+                        Coordina múltiples servicios y sedes con formularios estandarizados y trazabilidad completa para auditorías y reportes ministeriales.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm font-semibold text-hando-teal">
+                        <span class="px-3 py-1 bg-white rounded-full">Redes asistenciales</span>
+                        <span class="px-3 py-1 bg-white rounded-full">Protocolos oficiales</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-hando-teal rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clinic-medical text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-hando-dark mb-4">Clínicas privadas</h3>
+                    <p class="text-hando-gray mb-5">
+                        Aporta continuidad premium al paciente con comunicación clara entre unidades, integrando protocolos propios y métricas de calidad.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm font-semibold text-hando-teal">
+                        <span class="px-3 py-1 bg-hando-teal-light rounded-full">Experiencia paciente</span>
+                        <span class="px-3 py-1 bg-hando-teal-light rounded-full">KPIs clínicos</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-white to-hando-teal-light p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-hando-teal rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-user-nurse text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-hando-dark mb-4">Equipos quirúrgicos y de emergencia</h3>
+                    <p class="text-hando-gray mb-5">
+                        Mantén a cirujanos, anestesistas y urgenciólogos alineados con contexto en tiempo real, listas de espera compartidas y handoffs críticos documentados.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-sm font-semibold text-hando-teal">
+                        <span class="px-3 py-1 bg-white rounded-full">Guardias 24/7</span>
+                        <span class="px-3 py-1 bg-white rounded-full">Alertas críticas</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white/80 rounded-3xl p-10 shadow-2xl">
+                <h3 class="text-2xl font-bold text-hando-dark text-center mb-10">Beneficios compartidos por todos los equipos</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-6 rounded-2xl border border-gray-100">
+                        <div class="w-14 h-14 bg-hando-teal-light rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-diagram-project text-hando-teal text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-hando-dark mb-2">Visión unificada</h4>
+                        <p class="text-sm text-hando-gray">Libro digital de pacientes y turnos accesible desde cualquier dispositivo</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl border border-gray-100">
+                        <div class="w-14 h-14 bg-hando-teal-light rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lock text-hando-teal text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-hando-dark mb-2">Seguridad y cumplimiento</h4>
+                        <p class="text-sm text-hando-gray">Controles por rol, historial de accesos y cifrado end-to-end</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl border border-gray-100">
+                        <div class="w-14 h-14 bg-hando-teal-light rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-hando-teal text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-hando-dark mb-2">Datos accionables</h4>
+                        <p class="text-sm text-hando-gray">Dashboards y exportación inmediata para comités de calidad</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl border border-gray-100">
+                        <div class="w-14 h-14 bg-hando-teal-light rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-screen-button text-hando-teal text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-hando-dark mb-2">Acceso móvil</h4>
+                        <p class="text-sm text-hando-gray">Actualizaciones instantáneas durante rondas, pabellón o unidades de emergencias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Evidencia / Impacto -->
+    <section id="impacto" class="py-20 bg-hando-teal text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Impacto que importa</h2>
+                <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                    Hando está diseñado para ofrecer mejoras medibles en seguridad del paciente y calidad de atención
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl text-center">
+                    <div class="text-5xl font-bold mb-3">X%</div>
+                    <p class="text-lg text-white/90">Reducción en errores de comunicación</p>
+                    <p class="text-sm text-white/70 mt-2">Métricas reales próximamente de hospitales piloto</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl text-center">
+                    <div class="text-5xl font-bold mb-3">Y+</div>
+                    <p class="text-lg text-white/90">Servicios usando Hando</p>
+                    <p class="text-sm text-white/70 mt-2">Red creciente de equipos hospitalarios</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-xl text-center">
+                    <div class="text-5xl font-bold mb-3">Z min</div>
+                    <p class="text-lg text-white/90">Tiempo promedio ahorrado por traspaso</p>
+                    <p class="text-sm text-white/70 mt-2">Más tiempo para la atención al paciente</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white/10 backdrop-blur-sm p-8 rounded-xl">
+                <h3 class="text-2xl font-bold mb-4 text-center">Casos de estudio y testimonios próximamente</h3>
+                <p class="text-center text-white/90 max-w-2xl mx-auto">
+                    Estamos trabajando con los primeros adoptantes para documentar el impacto real de Hando. 
+                    Vuelve pronto para casos de estudio detallados, testimonios de usuarios y métricas de calidad validadas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">Acerca de Hando</h2>
+                <p class="text-xl text-hando-gray max-w-3xl mx-auto leading-relaxed">
+                    Hando fue fundado por un equipo de clínicos y especialistas en innovación que experimentaron de primera mano 
+                    los desafíos de los traspasos de pacientes en entornos hospitalarios. Con experiencia en cirugía 
+                    de emergencias y salud digital, estamos comprometidos a construir herramientas que mejoren la seguridad del 
+                    paciente y empoderen a los equipos de salud.
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-hando-teal-light to-white p-12 rounded-2xl shadow-lg max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-hando-dark mb-6 text-center">Nuestra misión</h3>
+                <p class="text-lg text-hando-gray text-center mb-8 leading-relaxed">
+                    Eliminar el daño prevenible al paciente causado por fallas de comunicación durante los traspasos, 
+                    proporcionando a los equipos hospitalarios herramientas digitales intuitivas basadas en evidencia que 
+                    hacen que la atención segura sea la opción más fácil.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-hando-teal/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-user-md text-hando-teal text-4xl"></i>
+                        </div>
+                        <h4 class="font-bold text-hando-dark mb-2">Experiencia clínica</h4>
+                        <p class="text-hando-gray text-sm">Construido por profesionales de salud que entienden los flujos de trabajo del mundo real</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-hando-teal/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-hando-teal text-4xl"></i>
+                        </div>
+                        <h4 class="font-bold text-hando-dark mb-2">Enfoque en innovación</h4>
+                        <p class="text-hando-gray text-sm">Tecnología de vanguardia aplicada a desafíos de salud</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-hando-teal/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-heart text-hando-teal text-4xl"></i>
+                        </div>
+                        <h4 class="font-bold text-hando-dark mb-2">Centrado en el paciente</h4>
+                        <p class="text-hando-gray text-sm">Cada funcionalidad diseñada pensando en la seguridad del paciente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección FAQ -->
+    <section id="faq" class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-hando-dark mb-6">Preguntas frecuentes</h2>
+                <p class="text-xl text-hando-gray">
+                    Todo lo que necesitas saber sobre Hando
+                </p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-shield-halved text-hando-teal mr-3 mt-1"></i>
+                        ¿Hando cumple con las regulaciones de privacidad de datos de pacientes?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        Sí. Hando está diseñado con privacidad y seguridad en su núcleo. Cumplimos con HIPAA, GDPR y 
+                        regulaciones locales de protección de datos de salud. Todos los datos están encriptados en tránsito y en reposo, 
+                        e implementamos controles de acceso basados en roles para garantizar que solo el personal autorizado pueda acceder 
+                        a la información del paciente.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-clock text-hando-teal mr-3 mt-1"></i>
+                        ¿Cuánto tiempo toma la implementación?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        La mayoría de los equipos están operativos en 1-2 semanas. Nuestro proceso de implementación incluye configuración inicial, 
+                        incorporación del equipo, personalización de formularios a tus protocolos y sesiones de capacitación. Proporcionamos 
+                        soporte continuo para garantizar una adopción fluida en toda tu organización.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-graduation-cap text-hando-teal mr-3 mt-1"></i>
+                        ¿Los médicos necesitan capacitación especial?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        Hando está diseñado para ser intuitivo y fácil de usar. La mayoría de los clínicos se sienten cómodos con la plataforma 
+                        después de una breve orientación de 15-30 minutos. Proporcionamos materiales de capacitación, tutoriales en video y 
+                        soporte continuo para garantizar que tu equipo se sienta seguro usando el sistema desde el primer día.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-plug text-hando-teal mr-3 mt-1"></i>
+                        ¿Hando puede integrarse con sistemas hospitalarios existentes?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        Estamos desarrollando activamente capacidades de integración con los principales sistemas de Registros Médicos Electrónicos (EMR) 
+                        y sistemas de información hospitalaria. Hando actualmente puede funcionar como una solución independiente o complementar 
+                        tus sistemas existentes. Contáctanos para discutir requisitos de integración específicos para tu organización.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-dollar-sign text-hando-teal mr-3 mt-1"></i>
+                        ¿Cuál es el modelo de precios?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        Hando ofrece precios flexibles basados en el tamaño de tu equipo y necesidades específicas. Proporcionamos 
+                        suscripciones por usuario para equipos más pequeños y paquetes empresariales para hospitales más grandes. Solicita una demo 
+                        para recibir una cotización personalizada para tu organización.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-hando-dark mb-3 flex items-start">
+                        <i class="fas fa-headset text-hando-teal mr-3 mt-1"></i>
+                        ¿Qué tipo de soporte proporcionan?
+                    </h3>
+                    <p class="text-hando-gray ml-9">
+                        Ofrecemos soporte integral que incluye soporte por correo electrónico y teléfono durante horas laborables, 
+                        documentación extensa, tutoriales en video y gestión de cuentas dedicada para clientes empresariales. Nuestro equipo 
+                        incluye clínicos que entienden tus desafíos y pueden proporcionar orientación práctica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección CTA / Contacto -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-hando-teal to-hando-teal-dark text-white rounded-3xl p-12 md:p-16 shadow-2xl">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">¿Listo para mejorar tus traspasos?</h2>
+                    <p class="text-xl text-white/90 leading-relaxed">
+                        Únete al creciente número de equipos hospitalarios que usan Hando para brindar atención al paciente más segura y eficiente. 
+                        Solicita una demo personalizada y descubre cómo Hando puede transformar tu proceso de traspaso.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Ponte en contacto</h3>
+                        <form id="contact-form" class="space-y-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Nombre completo *</label>
+                                <input type="text" id="name" name="name" required 
+                                    class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Correo electrónico *</label>
+                                <input type="email" id="email" name="email" required 
+                                    class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="organization" class="block text-sm font-medium mb-2">Hospital / Organización *</label>
+                                <input type="text" id="organization" name="organization" required 
+                                    class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium mb-2">Mensaje</label>
+                                <textarea id="message" name="message" rows="4" 
+                                    class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <button type="submit" 
+                                class="w-full bg-white text-hando-teal px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors duration-300">
+                                Enviar mensaje
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">O agenda una demo</h3>
+                            <p class="text-white/90 mb-6">
+                                Reserva una demo personalizada de 30 minutos con nuestro equipo. Te mostraremos cómo funciona Hando, 
+                                responderemos tus preguntas y discutiremos cómo puede adaptarse al flujo de trabajo de tu hospital.
+                            </p>
+                            <a href="index.html#" class="inline-block bg-white text-hando-teal px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors duration-300">
+                                <i class="far fa-calendar-check mr-2"></i>
+                                Agendar llamada de demo
+                            </a>
+                        </div>
+                        
+                        <div class="border-t border-white/20 pt-8">
+                            <h4 class="text-xl font-bold mb-4">Información de contacto</h4>
+                            <div class="space-y-3 text-white/90">
+                                <p class="flex items-center">
+                                    <i class="fas fa-envelope w-6 mr-3"></i>
+                                    <a href="mailto:info@hando.health" class="hover:text-white">info@hando.health</a>
+                                </p>
+                                <p class="flex items-center">
+                                    <i class="fas fa-phone w-6 mr-3"></i>
+                                    <a href="tel:+1234567890" class="hover:text-white">+1 (234) 567-890</a>
+                                </p>
+                                <p class="flex items-center">
+                                    <i class="fas fa-map-marker-alt w-6 mr-3"></i>
+                                    <span>Contáctanos para ubicaciones de oficinas</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f2530] text-white py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="space-y-8 text-center md:text-left">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="flex items-center space-x-3 mx-auto md:mx-0">
+                        <div class="w-12 h-12 bg-hando-teal rounded-full flex items-center justify-center">
+                            <img src="assets/logo-hando.svg" alt="Logo Hando" class="w-7 h-7">
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold">HANDO</p>
+                        </div>
+                    </div>
+                    <img src="assets/images/Logo_Start-Up_Chile_by_Corfo-01.png" alt="Start-Up Chile by Corfo" class="w-64 mx-auto md:mx-0">
+                </div>
+                
+                <p class="text-white/80 max-w-3xl mx-auto md:mx-0">
+                    Traspasos de pacientes más seguros e inteligentes para equipos hospitalarios. Plataforma digital de traspaso diseñada por clínicos, para clínicos.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 text-white/80">
+                    <a href="mailto:info@hando.health" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i class="fas fa-envelope"></i>
+                        contacto@hando.cl
+                    </a>
+                    <span class="hidden sm:block text-white/40">|</span>
+                    <a href="tel:+1234567890" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i class="fas fa-phone"></i>
+                        +56 9 6586 8386
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-10 border-t border-white/10 pt-6 text-center text-white/70 text-sm">
+                <p>&copy; 2025 Hando. Todos los derechos reservados. Diseñado para una atención más segura del paciente.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript para menú móvil y desplazamiento suave -->
+    <script>
+        // Toggle del menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Cerrar menú móvil al hacer clic en un enlace
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Manejador de envío de formulario
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Gracias por tu interés! Nos pondremos en contacto contigo pronto.');
+            contactForm.reset();
+        });
+        
+        // Agregar estado activo a la navegación al hacer scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+            
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`a[href="#${sectionId}"]`);
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    if (navLink) {
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('text-hando-teal');
+                            link.classList.add('text-hando-gray');
+                        });
+                        navLink.classList.remove('text-hando-gray');
+                        navLink.classList.add('text-hando-teal');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

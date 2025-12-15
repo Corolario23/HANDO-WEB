@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 160" role="img" aria-labelledby="title">
+    <title id="title">Start-Up Chile by Corfo</title>
+    <style>
+        .main-text { fill: #005a7c; font-family: 'Inter', 'Arial', sans-serif; font-weight: 700; letter-spacing: 6px; }
+        .arrow { fill: #17d4d3; }
+        .sub-text { fill: #0d6e9c; font-family: 'Inter', 'Arial', sans-serif; font-weight: 500; font-style: italic; letter-spacing: 2px; }
+    </style>
+    <text class="main-text" font-size="52" x="0" y="75">ST</text>
+    <polygon class="arrow" points="118,39 152,59 118,79" />
+    <text class="main-text" font-size="52" x="170" y="75">RT-UPCHILE</text>
+    <text class="sub-text" font-size="40" x="180" y="135">by CORFO</text>
+</svg>
